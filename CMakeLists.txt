@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.23)
+project(game-of-life)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(game-of-life
+
+        src/main.cpp)
+target_sources(game-of-life
+        PRIVATE
+        src/main.cpp
+)
+
+
