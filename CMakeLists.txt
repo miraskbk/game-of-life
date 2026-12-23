@@ -6,10 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(game-of-life
 
-        src/main.cpp)
+        src/main.cpp
+        src/grid.hpp
+        src/grid.cpp)
 target_sources(game-of-life
         PRIVATE
         src/main.cpp
+        src/grid.cpp
 )
 
 
