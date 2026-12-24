@@ -56,3 +56,19 @@ int Grid::countNbrs(std::size_t row, std::size_t col) const {
 
     return count;
 }
+
+
+void Grid::advance() {
+    Grid next(width, height);
+
+    for (std::size_t r = 0; r < height; ++r) {
+        for (std::size_t c = 0; c < width; ++c) {
+            int nbrs = countNbrs(r, c);
+            bool alive = isAlive(r, c);
+            bool nextAlive = (alive && (nbrs == 2 || nbrs == 3)) || (!alive && nbrs == 3);
+
+            next.setCell(r, c, nextAlive);
+        }
+    }
+    cells = next.cells;
+}

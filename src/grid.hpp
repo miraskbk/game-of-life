@@ -17,6 +17,8 @@ public:
 
     int countNbrs(std::size_t row, std::size_t col) const;
 
+    void advance();
+
 private:
     std::size_t width = 0;
     std::size_t height = 0;
