@@ -19,7 +19,12 @@ int main() {
     InitWindow(900, 450, "Game of Life");
     SetTargetFPS(60);
 
+    bool paused = false;
+
     while (!WindowShouldClose()) {
+        if (IsKeyPressed(KEY_SPACE)) {
+            paused = !paused;
+        }
         BeginDrawing();
         ClearBackground(BLACK);
 
@@ -35,7 +40,9 @@ int main() {
 
         EndDrawing();
 
-        grid.advance();
+        if (!paused) {
+            grid.advance();
+        }
     }
 
     CloseWindow();
