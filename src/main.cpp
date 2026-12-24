@@ -1,18 +1,21 @@
 #include <iostream>
 #include <chrono>
 #include <thread>
+#include <random>
 
 #include "grid.hpp"
 
 int main() {
-    Grid grid(20,20);
+    Grid grid(60, 30); // 60 wide, 30 tall
 
-    grid.setCell(0, 1, true);
-    grid.setCell(1, 2, true);
-    grid.setCell(2, 0, true);
-    grid.setCell(2, 1, true);
-    grid.setCell(2, 2, true);
+    std::mt19937 gen(std::random_device{}());
+    std::bernoulli_distribution coin(0.3);
 
+    for (std::size_t r = 0; r < 30; ++r) {
+        for (std::size_t c = 0; c < 60; ++c) {
+            grid.setCell(r, c, coin(gen));
+        }
+    }
 
 
     while (true) {
@@ -22,7 +25,4 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         grid.advance();
     }
-
-
-
 }
