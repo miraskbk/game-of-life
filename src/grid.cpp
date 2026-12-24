@@ -42,8 +42,11 @@ int Grid::countNbrs(std::size_t row, std::size_t col) const {
         for (int dc = -1; dc <= 1; ++dc) {
             if (dr == 0 && dc == 0) continue;
 
-            int nr = static_cast<int>(row) + dr;
-            int nc = static_cast<int>(col) + dc;
+            int h = static_cast<int>(height);
+            int w = static_cast<int>(width);
+
+            int nr = (static_cast<int>(row) + dr + h) % h;
+            int nc = (static_cast<int>(col) + dc + w) % w;
 
             if (nr < 0 || nr >= static_cast<int>(height)) continue;
             if (nc < 0 || nc >= static_cast<int>(width)) continue;
