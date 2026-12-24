@@ -1,4 +1,6 @@
 #include <iostream>
+#include <chrono>
+#include <thread>
 
 #include "grid.hpp"
 
@@ -10,12 +12,15 @@ int main() {
     grid.setCell(2, 3, true);
 
 
-    grid.print();
-    std::cout << "\n";
+    while (true) {
+        std::cout << "\033[2J\033[H";
+        grid.print();
+        std::cout << std::flush;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        grid.advance();
+    }
 
 
-    grid.advance();
-    grid.print();
-    std::cout << "\n";
+
     return 0;
 }
