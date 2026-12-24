@@ -9,6 +9,10 @@ add_executable(game-of-life
         src/main.cpp
         src/grid.hpp
         src/grid.cpp)
+
+find_package(raylib REQUIRED)
+target_link_libraries(game-of-life PRIVATE raylib)
+
 target_sources(game-of-life
         PRIVATE
         src/main.cpp

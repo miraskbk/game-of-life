@@ -4,9 +4,23 @@
 #include <random>
 
 #include "grid.hpp"
+#include "raylib.h"
 
 int main() {
-    Grid grid(60, 30); // 60 wide, 30 tall
+    InitWindow(900, 450, "Game of Life");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground(BLACK);
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+
+
+    Grid grid(60, 30);
 
     std::mt19937 gen(std::random_device{}());
     std::bernoulli_distribution coin(0.3);
