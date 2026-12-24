@@ -33,3 +33,20 @@ void Grid::print() const {
         std::cout << std::endl;
     }
 }
+
+
+int Grid::countNbrs(std::size_t row, std::size_t col) const {
+    int count = 0;
+
+    for (int dr = -1; dr <= 1; ++dr) {
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) continue;
+
+            if (isAlive(row + dr, col + dc)) {
+                count += 1;
+            }
+        }
+    }
+
+    return count;
+}
