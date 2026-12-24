@@ -12,7 +12,7 @@ int main() {
         }
     }
 
-    std::cout << grid.countNbrs(1, 1) << "\n";
+    std::cout << grid.countNbrs(0, 1) << "\n";
 
 
     return 0;

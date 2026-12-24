@@ -42,7 +42,13 @@ int Grid::countNbrs(std::size_t row, std::size_t col) const {
         for (int dc = -1; dc <= 1; ++dc) {
             if (dr == 0 && dc == 0) continue;
 
-            if (isAlive(row + dr, col + dc)) {
+            int nr = static_cast<int>(row) + dr;
+            int nc = static_cast<int>(col) + dc;
+
+            if (nr < 0 || nr >= static_cast<int>(height)) continue;
+            if (nc < 0 || nc >= static_cast<int>(width)) continue;
+
+            if (isAlive(nr, nc)) {
                 count += 1;
             }
         }
